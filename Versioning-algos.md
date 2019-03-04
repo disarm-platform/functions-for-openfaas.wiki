@@ -22,4 +22,6 @@ Two parts needed:
 	    handler: ./fn-covariate-extractor
 	    image: disarm/fn-covariate-extractor:0.0.4
 	```
-2. Create a matching tag in Git (using SourceTree, Fork, etc - or via command line `git tag v0.0.4`). This tag needs to be created after you've committed the version 'bump' in step 1.
+2. Create a matching tag in Git (using SourceTree, Fork, etc - or via command line `git tag v0.0.4`). This tag needs to be created _after_ you've committed the version 'bump' in step 1.
+
+3. Then remember to push (including the tags!)	
