@@ -1,3 +1,3 @@
 - [Creating and deploying a new algorithm on DiSARM OpenFaas](https://github.com/disarm-dev/functions-for-openfaas/wiki/Creating-and-deploying-a-new-algorithm-on-DiSARM-OpenFaas)
-- https://github.com/disarm-dev/functions-for-openfaas/wiki/Troubleshooting-functions
-- https://github.com/disarm-dev/functions-for-openfaas/wiki/Testing-a-function-locally
+- [Troubleshooting functions](https://github.com/disarm-dev/functions-for-openfaas/wiki/Troubleshooting-functions)
+- [Testing locally](https://github.com/disarm-dev/functions-for-openfaas/wiki/Testing-a-function-locally)
