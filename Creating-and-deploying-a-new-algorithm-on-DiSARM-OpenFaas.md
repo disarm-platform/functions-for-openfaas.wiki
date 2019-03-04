@@ -1,5 +1,3 @@
-# Creating and deploying a new algorithm on DiSARM OpenFaas
-
 ## Pre-requisites
 
 1. OpenFaas CLI installed localled
