@@ -3,7 +3,7 @@ Instructions for testing the _container_, not the code. The container includes a
 
 ## Steps
 1. Open two terminal windows - side-by-side would be useful.
-1. In first terminal, build the container: `faas build` from the top-level (where `stack.yml` file exists). You'll need [Docker installed]() locally, as well as the [`faas-cli`]().
+1. In first terminal, build the container: `faas build` from the top-level (where `stack.yml` file exists). You'll need [Docker installed](https://runnable.com/docker/install-docker-on-macos) locally, as well as the [`faas-cli`](https://docs.openfaas.com/cli/install/).
 
 2. In the first terminal, start the container running: 
 	- from the previous step, check the built container name (something like `Image: disarm/fn-covariate-extractor:0.0.2 built.` - take the `disarm/fn-covariate-extractor:0.0.2` part)
