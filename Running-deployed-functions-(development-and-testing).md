@@ -6,7 +6,7 @@ In general you need a _URL_ and some _parameters_. The _URL_ refers to the funct
 
 The normal simple requests described below use a _synchonrous_ approach: the request will start the function running, and the connection will stay open until the run is complete (either successfully or not). One problem with a synchronous request, especially a long-running one, is that if the connection drops, the run is discarded and the result lost.
 
-An alternative to _synchronous_ requests is _asynchronous_ requests. With these, you must specify a 'return address', or somewhere the result can be sent, and once the run is complete, you go and check the 'return address' location. More details on this [are below](#).
+An alternative to _synchronous_ requests is _asynchronous_ requests. With these, you must specify a 'return address', or somewhere the result can be sent, and once the run is complete, you go and check the 'return address' location. More details on this [are below](#advanced-requests-async).
 
 Multiple requests to the same function at the same time are supposed to trigger an automatic scaling of the function containers, up to a specified maximum number of copies (defaults to 5). Additional requests will then either back-up, waiting for completion of the currently-running functions, or will return an error saying there's no function available.
 
@@ -118,5 +118,35 @@ curl -X POST https://faas.srv.disarm.io/function/longrun \
 
 ## Advanced requests (async)
 
-The examples above all use the `/function` endpoint. This 
-However, the OpenFaas function gateway also lets us send requests _asynchronously_. 
+The OpenFaas function gateway also lets us send requests _asynchronously_. There are 3 differences with the _synchronous_ approach used so far:
+1. The endpoint used is different: `/async-function` instead of `/function`
+2. You must provide a 'return address': this is sent as an additional `X-Callback-Url` header
+3. The initial request will return `202 - Accepted` response very quickly, but no further information - you'll need to check the 'return address' you provided to see if there's a response.
+
+### Async example
+
+Using the [Beeceptor](beeceptor.com) service (see below for alternatives), we get `https://disarm.free.beeceptor.com` as a URL we can use as our 'return address'. Adding that as a header, and changing the endpoint to `/async-function`, the request becomes:
+
+```bash
+http https://faas.srv.disarm.io/async-function/longrun \
+	delay_s:=1 \
+	X-Callback-Url:https://https://disarm.free.beeceptor.com
+```
+
+This returns the following response:
+```http
+HTTP/1.1 202 Accepted
+```
+
+We can then check the Beeceptor page https://beeceptor.com/console/disarm to see what's been posted.
+
+### Failing functions
+
+A function that runs and then fails won't post anything to the 'return address'. Since the initial request will always return `202 - Accepted`, you'll not be able to find out what happened, without checking the specific container logs (assuming the container is configure for debug logging!).
+
+### Request-testing services
+
+The following are all free ways to get an 'endpoint' you can use as the `X-Callback-Url` above.
+- [Beeceptor](https://beeceptor.com) - simple and quick, but doesn't persist results when browser window closes
+- [Pipedream](https://pipedream.com) - great, but sometimes weirdly erratic and slow to load the website initially, but stores responses for a while
+- [http://req](https://httpreq.com) - newer, not so good as others, might need to reload page if can't see requests
