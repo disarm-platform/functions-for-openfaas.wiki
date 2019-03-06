@@ -61,7 +61,7 @@ $ echo '{"delay_s": 0.5}' | http https://faas.srv.disarm.io/function/longrun
 ```
 
 ## JSON
-JSON is a format for representing/saving/transmitting data. Writing valid JSON is not immediately straightforward:
+JSON is a format for representing/saving/transmitting data. Writing valid JSON is not immediately straightforward. Also, files (especially large ones) can get hard to view and understand. 
 
 ### Watch out for
 - **types**: a string of `"1"` is not the same as the numeric value of `1`.
@@ -73,7 +73,7 @@ JSON is a format for representing/saving/transmitting data. Writing valid JSON i
 - **Text editors:** Most text editors can handle JSON, and some way to 'pretty print' or format a valid JSON file. This is a useful way to create sample requests, as well as review result files.
 - **Browser extensions**: search for something like [JSON Viewer](https://chrome.google.com/webstore/detail/json-viewer/gbmdgpbipfallnflgajpaliibnhdgobh) to view and explore JSON better in a browser
 - **Online 'linters'**: 'linter' like [JSON Lint](https://jsonlint.com) can tell you straightaway if you're trying to send valid JSON or not (but not necessarily _where_ the problem is...)
-- **Online viewers**: https://json.onlineviewer.net or similar can be useful ways to view and explore JSON
+- **Online viewers**: http://jsonviewer.stack.hu or similar can be useful ways to view and explore JSON
 - **Command-line**: things like [`jq`](https://stedolan.github.io/jq), [`fx`](https://github.com/antonmedv/fx) or [`gron`](https://github.com/tomnomnom/gron) are very powerful and quick, but they're harder to use
 
 
