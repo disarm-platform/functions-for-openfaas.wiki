@@ -125,12 +125,12 @@ The OpenFaas function gateway also lets us send requests _asynchronously_. There
 
 ### Async example
 
-Using the [Beeceptor](beeceptor.com) service (see below for alternatives), we get `https://disarm.free.beeceptor.com` as a URL we can use as our 'return address'. Adding that as a header, and changing the endpoint to `/async-function`, the request becomes:
+Using the [Pipedream](pipedream.com) service (see below for alternatives), we get `https://enkifhiljb74k.x.pipedream.net` as a URL we can use as our 'return address'. Adding that as a header, and changing the endpoint to `/async-function`, the request becomes:
 
 ```bash
 http https://faas.srv.disarm.io/async-function/longrun \
 	delay_s:=1 \
-	X-Callback-Url:https://disarm.free.beeceptor.com
+	X-Callback-Url:https://enkifhiljb74k.x.pipedream.net
 ```
 
 This returns the following response:
@@ -138,7 +138,7 @@ This returns the following response:
 HTTP/1.1 202 Accepted
 ```
 
-We can then check the Beeceptor page https://beeceptor.com/console/disarm to see what's been posted.
+We can then check the Pipedream request viewer page https://pipedream.com/r/enkifhiljb74k/1I4vfdikddbaFst91yN5Y98NQW6 to see what's been posted.
 
 ### Failing functions
 
