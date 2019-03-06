@@ -1,11 +1,30 @@
-You run a function by issuing an HTTP request. There are many ways to construct and send the request. We're going to work through a few different ways and tools.
+You run a function by issuing an HTTP request. There are many ways to construct and send the request. In this page, we're going to work through a few different ways and tools to create and send testing requests. Correctly sending and handling requests inside [client applications]() - i.e. the real users of the functions - is a separate topic!
 
-In general you need a _URL_ and some _parameters_. The _URL_ refers to the function, while the _parameters_ describe the . All the DiSARM functions are designed to take parameters sent as JSON. See [below](#JSON) for info on making and using JSON correctly.
+In general you need a _URL_ and some _parameters_. The _URL_ refers to the function, while the _parameters_ describe the . All the DiSARM functions are designed to take _parameters_ sent as JSON. See [below](#JSON) for info on making and using JSON correctly.
 
+### Synchronous vs asynchronous, scaling, etc
+
+The normal simple requests described at the top use a _synchonrous_ approach: the request will start the function running, and the connection will stay open until the run is complete (either successfully or not).
+
+### Timeouts
+
+**Gateway and function timeouts**
+We try to never let any function run forever - even (especially!) if it's crashing. There are timeouts set in many places to try to avoid this:
+- There's a default timeout of 5 minutes set on the gateway itself: this is currently the maximum time any one function should be able to run for. 
+- Each function might also have its own set of timeouts (for reading from client, for writing back to client, and for total execution time).
+If the function exceeds these timeouts, you'll get 
+
+### Responses
+
+These are usually comprised of a _header_ and a _body_. The _header_ will always contain a [status code](https://httpstatuses.com). We want it to be `200` - which indicates a success. If it fails, we'll expect it to give back a `4xx` or `5xx` type of error - watching these can help figure out what's going wrong.
+
+We try to make sure that if the function fails, it's able to send back a useful response. For normal synchronous calls (using the `/function` endpoint), a successful function run will return a `200` status code.
+
+### Notes on examples
 - The examples below use [httpie](https://httpie.org): you'll need to install it, but it's easier to use than `curl`, and defaults to printing headers and better-formatted response. Some examples of [curl](#examples-using-curl) are given at the bottom.
 - The commands below starting with a `$` are to type/paste straight into a terminal (without the first `$`).
 
-## Ways of sending testing requests
+## Tools to help constructing and sending requests
 
 We strongly recommend getting one of the desktop tools. They make it easiest to create the requests, and also to save and re-use the requests.
 
@@ -18,11 +37,8 @@ We strongly recommend getting one of the desktop tools. They make it easiest to 
 - [httpie](https://httpie.org)
 - [curl](https://curl.haxx.se)
 
-### Applications
 
-See [other page]
-
-## Sending a simple request from command line
+## Sending a simple requests from command line
 
 We'll use the `longrun` function, which is really only for testing use, and simply starts counting for a default of 10 seconds (configurable with a `delay_s` parameter):
 
@@ -31,7 +47,6 @@ We'll use the `longrun` function, which is really only for testing use, and simp
 ```bash
 $ http POST https://faas.srv.disarm.io/function/longrun
 ```
-
 
 ### Simplest request with a single parameter
 
@@ -43,7 +58,6 @@ $ http POST https://faas.srv.disarm.io/function/longrun \
     delay_s:=0.5
 ```
 
-
 ### Sending a request file using `cat`
 
 If you have a valid JSON file which contains a complete request, you can send this 
@@ -51,8 +65,6 @@ If you have a valid JSON file which contains a complete request, you can send th
 ```bash
 $ cat req.json | http https://faas.srv.disarm.io/function/longrun
 ```
-
-
 
 ### Sending a request using `echo`
 
@@ -99,4 +111,7 @@ curl -X POST https://faas.srv.disarm.io/function/longrun \
 	--data-binary '@./req.json'
 ```
 
+## Advanced requests (async)
 
+The examples above all use the `/function` endpoint. This 
+However, the OpenFaas function gateway also lets us send requests _asynchronously_. 
