@@ -1,5 +1,12 @@
+# Creating, deploying
 - [Creating and deploying a new algorithm on DiSARM OpenFaas](https://github.com/disarm-dev/functions-for-openfaas/wiki/Creating-and-deploying-a-new-algorithm-on-DiSARM-OpenFaas)
+- [Versioning](https://github.com/disarm-platform/functions-for-openfaas/wiki/Versioning-algos)
+
+# Testing, debugging
 - [Troubleshooting functions](https://github.com/disarm-dev/functions-for-openfaas/wiki/Troubleshooting-functions)
 - [Testing locally](https://github.com/disarm-dev/functions-for-openfaas/wiki/Testing-a-function-locally)
 - [Running test/dev](https://github.com/disarm-platform/functions-for-openfaas/wiki/Running-deployed-functions-(development-and-testing))
-- [Versioning](https://github.com/disarm-platform/functions-for-openfaas/wiki/Versioning-algos)
+
+# Using
+- [Running production](https://github.com/disarm-platform/functions-for-openfaas/wiki/Running-(production))
+- [Logging]() - no page yet
