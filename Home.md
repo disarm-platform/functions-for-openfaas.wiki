@@ -9,4 +9,4 @@
 
 # Using
 - [Running production](https://github.com/disarm-platform/functions-for-openfaas/wiki/Running-(production))
-- Logging - no page yet
+- Logging and monitoring - no page yet
