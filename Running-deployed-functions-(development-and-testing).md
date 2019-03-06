@@ -4,7 +4,12 @@ In general you need a _URL_ and some _parameters_. The _URL_ refers to the funct
 
 ### Synchronous vs asynchronous, scaling, etc
 
-The normal simple requests described at the top use a _synchonrous_ approach: the request will start the function running, and the connection will stay open until the run is complete (either successfully or not).
+The normal simple requests described below use a _synchonrous_ approach: the request will start the function running, and the connection will stay open until the run is complete (either successfully or not). One problem with a synchronous request, especially a long-running one, is that if the connection drops, the run is discarded and the result lost.
+
+An alternative to _synchronous_ requests is _asynchronous_ requests. With these, you must specify a 'return address', or somewhere the result can be sent, and once the run is complete, you go and check the 'return address' location. More details on this [are below](#).
+
+Multiple requests to the same function at the same time are supposed to trigger an automatic scaling of the function containers, up to a specified maximum number of copies (defaults to 5). Additional requests will then either back-up, waiting for completion of the currently-running functions, or will return an error saying there's no function available.
+
 
 ### Timeouts
 
