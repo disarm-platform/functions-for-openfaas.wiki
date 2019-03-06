@@ -1,5 +1,7 @@
 You run a function by issuing an HTTP request. There are many ways to construct and send the request. We're going to work through a few different ways and tools.
 
+In general you need a _URL_ and some _parameters_. The _URL_ refers to the function, while the _parameters_ describe the . All the DiSARM functions are designed to take parameters sent as JSON. See [below](#JSON) for info on making and using JSON correctly.
+
 - The examples below use [httpie](https://httpie.org): you'll need to install it, but it's easier to use than `curl`, and defaults to printing headers and better-formatted response. Some examples of [curl](#examples-using-curl) are given at the bottom.
 - The commands below starting with a `$` are to type/paste straight into a terminal (without the first `$`).
 
@@ -12,7 +14,7 @@ We strongly recommend getting one of the desktop tools. They make it easiest to 
 - [Postman](https://www.getpostman.com/) - Free
 - [Paw](https://paw.cloud) - Not free, but very powerful
 
-### CLI tools
+### Command-line tools
 - [httpie](https://httpie.org)
 - [curl](https://curl.haxx.se)
 
@@ -58,15 +60,22 @@ $ cat req.json | http https://faas.srv.disarm.io/function/longrun
 $ echo '{"delay_s": 0.5}' | http https://faas.srv.disarm.io/function/longrun
 ```
 
-
 ## JSON
+JSON is a format for representing/saving/transmitting data. Writing valid JSON is not immediately straightforward:
 
-Writing valid JSON is not immediately straightforward:
+### Watch out for
+- **types**: a string of `"1"` is not the same as the numeric value of `1`.
+- **punctuation**: the double-quote marks, square-braces, curly-braces and commas are ALL important
+- **it's 'all-or-nothing'**: a final missing brace can invalidate the whole JSON, and make it hard for the linter to point you in the right direction
 
-- check the types: a string of `"1"` is not the same as the numeric value of `1`.
-- punctuation is really import: the double-quote marks, square-braces, curly-braces and commas are ALL important
-- use a 'linter': something like [JSON Lint](https://jsonlint.com) can tell you straightaway if you're trying to send valid JSON or not (but not necessarily _where_ the problem is...)
-- it's 'all-or-nothing': a final missing brace can invalidate the whole JSON, and make it hard for the linter to point you in the right direction
+### Tools
+
+- **Text editors:** Most text editors can handle JSON, and some way to 'pretty print' or format a valid JSON file. This is a useful way to create sample requests, as well as review result files.
+- **Browser extensions**: search for something like [JSON Viewer](https://chrome.google.com/webstore/detail/json-viewer/gbmdgpbipfallnflgajpaliibnhdgobh) to view and explore JSON better in a browser
+- **Online 'linters'**: 'linter' like [JSON Lint](https://jsonlint.com) can tell you straightaway if you're trying to send valid JSON or not (but not necessarily _where_ the problem is...)
+- **Online viewers**: https://json.onlineviewer.net or similar can be useful ways to view and explore JSON
+- **Command-line**: things like [`jq`](https://stedolan.github.io/jq), [`fx`](https://github.com/antonmedv/fx) or [`gron`](https://github.com/tomnomnom/gron) are very powerful and quick, but they're harder to use
+
 
 ## Examples using `curl`
 
