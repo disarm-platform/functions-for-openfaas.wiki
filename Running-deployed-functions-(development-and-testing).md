@@ -130,7 +130,7 @@ Using the [Beeceptor](beeceptor.com) service (see below for alternatives), we ge
 ```bash
 http https://faas.srv.disarm.io/async-function/longrun \
 	delay_s:=1 \
-	X-Callback-Url:'https://https://disarm.free.beeceptor.com'
+	X-Callback-Url:https://disarm.free.beeceptor.com
 ```
 
 This returns the following response:
