@@ -3,24 +3,36 @@ Users expect to handle JSON as an array of objects, not arrays of values. We'll 
 **GOOD**:
 
 ```json
-[{
-	"lat": 11,
-	"lng": 12,
-	"value": 13
-}, {
-	"lat": 21,
-	"lng": 22,
-	"value": 23
-}]
+[
+  {
+    "lat": 11,
+    "lng": 12,
+    "value": 13
+  },
+  {
+    "lat": 21,
+    "lng": 22,
+    "value": 23
+  }
+]
 ```
 
 **BAD**:
 
 ```json
 {
-	"lat": [11, 21],
-	"lng": [12, 22],
-	"value": [13, 23]
+  "lat": [
+    11,
+    21
+  ],
+  "lng": [
+    12,
+    22
+  ],
+  "value": [
+    13,
+    23
+  ]
 }
 ```
 
