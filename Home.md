@@ -1,7 +1,7 @@
 ## Terminology (or lack of)
 As we can deploy almost anything to the OpenFaas platform, the following terms are used interchangeably: `functions`, `algorithms`, `algos`, `models`, etc.
 
-# Meta
+# Data
 - [Structuring JSON](https://github.com/disarm-platform/functions-for-openfaas/wiki/Structuring-JSON)
 
 # Creating, deploying]
