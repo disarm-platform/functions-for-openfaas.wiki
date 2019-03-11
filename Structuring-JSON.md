@@ -1,6 +1,4 @@
-Users will expect to handle JSON more as an array of objects, not arrays of values.
-
-We'll need to make everything work with the first of these, for both _input_ and _output_. 
+User expect to handle JSON as an array of objects, not arrays of values. We'll need to make all our functions work with the first of these, for both _input_ and _output_. 
 
 **GOOD**:
 
@@ -26,5 +24,4 @@ We'll need to make everything work with the first of these, for both _input_ and
 }
 ```
 
-For former treats them more like individual records; the second is ready for consumption in a model, but not for handling by users. 
 
