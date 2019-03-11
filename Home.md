@@ -15,4 +15,4 @@ As we can deploy almost anything to the OpenFaas platform, the following terms a
 
 # Using
 - [Running in production](https://github.com/disarm-platform/functions-for-openfaas/wiki/Running-deployed-functions-in-production)
-- Logging and monitoring - no page yet
+- [Logging and monitoring](https://github.com/disarm-platform/functions-for-openfaas/wiki/Logging,-monitoring)
