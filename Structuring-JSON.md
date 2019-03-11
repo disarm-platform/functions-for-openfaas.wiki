@@ -1,4 +1,8 @@
-Users will expect to handle JSON more as an array of objects, like this:
+Users will expect to handle JSON more as an array of objects, not arrays of values.
+
+We'll need to make everything work with the first of these, for both _input_ and _output_. 
+
+**GOOD**:
 
 ```json
 [{
@@ -12,7 +16,7 @@ Users will expect to handle JSON more as an array of objects, like this:
 }]
 ```
 
-and less like long arrays of values, like:
+**BAD**:
 
 ```json
 {
@@ -22,6 +26,5 @@ and less like long arrays of values, like:
 }
 ```
 
-For former treats them more like individual records; while the second is ready for consumption in a model, but not for handling by users. 
+For former treats them more like individual records; the second is ready for consumption in a model, but not for handling by users. 
 
-We'll need to make everything work with the format, for both _input_ and _output_. 
