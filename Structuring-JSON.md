@@ -1,4 +1,4 @@
-User expect to handle JSON as an array of objects, not arrays of values. We'll need to make all our functions work with the first of these, for both _input_ and _output_. 
+Users expect to handle JSON as an array of objects, not arrays of values. We'll need to make all our functions work with the first of these, for both _input_ and _output_. 
 
 **GOOD**:
 
