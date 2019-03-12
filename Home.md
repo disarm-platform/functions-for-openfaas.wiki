@@ -4,7 +4,7 @@ As we can deploy almost anything to the OpenFaas platform, the following terms a
 # Data
 - [Structuring JSON](https://github.com/disarm-platform/functions-for-openfaas/wiki/Structuring-JSON)
 
-# Creating, deploying]
+# Creating, deploying
 - [Creating and deploying a new algorithm on DiSARM OpenFaas](https://github.com/disarm-dev/functions-for-openfaas/wiki/Creating-and-deploying-a-new-algorithm-on-DiSARM-OpenFaas)
 - [Versioning](https://github.com/disarm-platform/functions-for-openfaas/wiki/Versioning-algos)
 
