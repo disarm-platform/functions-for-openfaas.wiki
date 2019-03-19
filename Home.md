@@ -17,3 +17,7 @@ We can deploy almost any function to the OpenFaas platform, so the following ter
 # Using
 - [Running in production](https://github.com/disarm-platform/functions-for-openfaas/wiki/Running-deployed-functions-in-production)
 - [Logging and monitoring](https://github.com/disarm-platform/functions-for-openfaas/wiki/Logging,-monitoring)
+
+
+# Infrastructure
+- [DiSARM API Infrastructure](https://github.com/disarm-platform/functions-for-openfaas/wiki/DiSARM-API-Infrastructure)
