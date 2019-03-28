@@ -13,9 +13,9 @@ The following datasets are currently hosted by the DiSARM project:
 These are temporarily made available to simplify early testing of algos.
 
 
-| Name              | Url                                                                                     | Type    | License |  
-| -------------     | -------------                                                                           | ---     | ---     |  
-| adm2_swz          | https://ds-faas.storage.googleapis.com/algo_test_data/general/adm2_swz.geojson          | geojson | ?       |  
-| test_coords_swazi | https://ds-faas.storage.googleapis.com/algo_test_data/general/test_coords_swazi.geojson | geojson | ?       |  
-| roads_swz         | https://ds-faas.storage.googleapis.com/algo_test_data/general/roads_swz.geojson         | geojson | ?       |  
-| swz_rivers        | https://ds-faas.storage.googleapis.com/algo_test_data/general/swz_rivers.geojson        | geojson | ?       |  
+| Name              | Url                                                                                            | Type    | License |  
+| -------------     | -------------                                                                                  | ---     | ---     |  
+| adm2_swz          | [URL](https://ds-faas.storage.googleapis.com/algo_test_data/general/adm2_swz.geojson)          | geojson | ?       |  
+| test_coords_swazi | [URL](https://ds-faas.storage.googleapis.com/algo_test_data/general/test_coords_swazi.geojson) | geojson | ?       |  
+| roads_swz         | [URL](https://ds-faas.storage.googleapis.com/algo_test_data/general/roads_swz.geojson)         | geojson | ?       |  
+| swz_rivers        | [URL](https://ds-faas.storage.googleapis.com/algo_test_data/general/swz_rivers.geojson)        | geojson | ?       |  
