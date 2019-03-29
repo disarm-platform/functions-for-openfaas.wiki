@@ -2,7 +2,7 @@
 We can deploy almost any function to the OpenFaas platform, so the following terms are used interchangeably: `functions`, `algorithms`, `models`, etc.
 
 # Data
-- [Datasets](https://github.com/disarm-platform/functions-for-openfaas/wiki/Datasets)
+- Datasets [coming]
 - [Structuring JSON](https://github.com/disarm-platform/functions-for-openfaas/wiki/Structuring-JSON)
 
 # Creating, deploying
